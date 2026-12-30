@@ -44,9 +44,9 @@
     --ease-calm: cubic-bezier(0.25, 0.46, 0.45, 0.94);
     --breeze-x: 0px;
     --breeze-y: 0px;
-    --hero-scroll: 0px;
+    --touch-x: 50%;
+    --touch-y: 45%;
     --river-progress: 0;
-    --river-drift: 0px;
 }
 
 /* =========================================================
@@ -89,42 +89,81 @@ body {
     background-color: var(--jungle-950);
 }
 
+/* Low-luminosity calm forest background that brightens smoothly when touched */
 .site-bg-image {
     position: absolute;
-    inset: -6%;
+    inset: -5%;
     background-color: var(--jungle-950);
     background-image: url("assets/images/forest-sunlight.webp");
     background-size: cover;
     background-position: 50% 42%;
     background-repeat: no-repeat;
-    transform: translate3d(
-        calc(var(--breeze-x) * 0.25),
-        calc(var(--river-drift) * -1),
-        0
-    ) scale(1.06);
     transform-origin: 50% 48%;
-    will-change: transform;
-    filter: saturate(0.95) contrast(1.04) brightness(0.92);
+    animation: forestSlowBreath 36s ease-in-out infinite;
+    filter: saturate(0.84) contrast(1.06) brightness(0.42);
+    transition: filter 1.1s var(--ease-calm);
+    will-change: transform, filter;
 }
 
-/* Soft continuous forest mood veil that deepens gently as you scroll down */
+body.bg-bright .site-bg-image {
+    filter: saturate(1.04) contrast(1.05) brightness(0.92);
+    transition-duration: 0.45s;
+}
+
+/* Calm moody default scrim — lifts softly under touch */
 .site-bg-scrim {
     position: absolute;
     inset: 0;
     background:
         linear-gradient(
             180deg,
-            rgba(6, 14, 10, 0.22) 0%,
-            rgba(6, 14, 10, 0.48) 50%,
-            rgba(6, 14, 10, 0.68) 100%
+            rgba(4, 10, 7, 0.44) 0%,
+            rgba(4, 10, 7, 0.58) 52%,
+            rgba(4, 10, 7, 0.72) 100%
         ),
         radial-gradient(
             ellipse at 26% 28%,
-            rgba(230, 184, 99, 0.14) 0%,
+            rgba(230, 184, 99, 0.08) 0%,
             transparent 58%
         );
-    opacity: calc(0.55 + var(--river-progress) * 0.45);
+    opacity: 0.92;
+    transition: opacity 1.1s var(--ease-calm);
     will-change: opacity;
+}
+
+body.bg-bright .site-bg-scrim {
+    opacity: 0.36;
+    transition-duration: 0.45s;
+}
+
+/* Warm golden illumination blooming right where the user touches */
+.touch-light-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle 520px at var(--touch-x) var(--touch-y),
+        rgba(245, 206, 126, 0.28) 0%,
+        rgba(230, 184, 99, 0.1) 36%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-calm);
+}
+
+body.bg-bright .touch-light-layer {
+    opacity: 1;
+    transition-duration: 0.32s;
+}
+
+@keyframes forestSlowBreath {
+    0%,
+    100% {
+        transform: scale(1.04) translate3d(0%, 0%, 0);
+    }
+    50% {
+        transform: scale(1.075) translate3d(-1.1%, 0.35%, 0);
+    }
 }
 
 ::selection {
@@ -256,7 +295,7 @@ header.scrolled .navbar {
     overflow: hidden;
 }
 
-/* Strengthened left-side forest scrim for crisp bio legibility over the sunbeam */
+/* Lower default luminosity in hero overlay; lifts warmly on touch */
 .hero-overlay {
     position: absolute;
     inset: 0;
@@ -265,30 +304,66 @@ header.scrolled .navbar {
     background:
         radial-gradient(
             ellipse at 18% 54%,
-            rgba(5, 12, 8, 0.72) 0%,
-            rgba(6, 14, 10, 0.44) 42%,
+            rgba(4, 10, 7, 0.66) 0%,
+            rgba(5, 12, 8, 0.4) 44%,
             transparent 72%
         ),
         linear-gradient(
             100deg,
-            rgba(5, 12, 8, 0.88) 0%,
-            rgba(6, 15, 10, 0.74) 38%,
-            rgba(8, 19, 13, 0.34) 66%,
-            rgba(6, 14, 10, 0.38) 100%
+            rgba(4, 10, 7, 0.78) 0%,
+            rgba(5, 12, 8, 0.56) 44%,
+            rgba(6, 14, 10, 0.34) 100%
         ),
         linear-gradient(
             to bottom,
-            rgba(6, 14, 10, 0.56) 0%,
-            rgba(6, 14, 10, 0) 24%
+            rgba(4, 10, 7, 0.52) 0%,
+            rgba(4, 10, 7, 0) 24%
         ),
         linear-gradient(
             to top,
-            rgba(6, 14, 10, 0.62) 0%,
-            rgba(6, 14, 10, 0) 26%
+            rgba(4, 10, 7, 0.58) 0%,
+            rgba(4, 10, 7, 0) 24%
         );
+    transition: opacity 1.1s var(--ease-calm);
 }
 
-/* Breathing golden sunlight aura aligned with the real forest sun burst (21% 28%) */
+body.bg-bright .hero-overlay {
+    opacity: 0.48;
+    transition-duration: 0.45s;
+}
+
+/* Soft slow diagonal golden sunbeam sweep (independent of scroll position) */
+.hero-sunbeam-sweep {
+    position: absolute;
+    inset: -20%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(242, 201, 109, 0.05) 45%,
+        rgba(255, 232, 178, 0.09) 50%,
+        rgba(242, 201, 109, 0.04) 55%,
+        transparent 66%
+    );
+    transform: translateX(-35%);
+    animation: sunbeamSweep 20s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes sunbeamSweep {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: translateX(-28%);
+    }
+    50% {
+        opacity: 0.85;
+        transform: translateX(26%);
+    }
+}
+
+/* Breathing golden sunlight aura aligned with the real forest sun burst */
 .hero::before {
     content: "";
     position: absolute;
@@ -297,34 +372,105 @@ header.scrolled .navbar {
     background:
         radial-gradient(
             ellipse at 24% 28%,
-            rgba(245, 200, 112, 0.2) 0%,
-            rgba(208, 148, 60, 0.08) 32%,
+            rgba(245, 200, 112, 0.1) 0%,
+            rgba(208, 148, 60, 0.04) 32%,
             transparent 60%
-        ),
-        radial-gradient(
-            ellipse at 52% 62%,
-            rgba(235, 190, 105, 0.1) 0%,
-            transparent 48%
         );
     z-index: 1;
-    animation: canopyBreathe 13s ease-in-out infinite;
+    animation: canopyBreathe 16s ease-in-out infinite;
     will-change: opacity, transform;
 }
 
+/* Calm grounded hero grid — never repeats scroll bouncing */
 .hero-content {
     position: relative;
-    z-index: 2;
+    z-index: 4;
     max-width: var(--max-width);
     width: 100%;
     margin: auto;
     padding: 2.5rem 0;
-    transform: translate3d(
-        calc(var(--breeze-x) * 0.45),
-        calc(var(--breeze-y) * 0.45 + var(--hero-scroll) * 0.22),
-        0
-    );
-    transition: transform 0.9s var(--ease-calm);
-    will-change: transform;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.hero-text-col {
+    animation: heroFocusReveal 1.15s var(--ease-calm) 1 both;
+}
+
+/* Top-layer frameless portrait with name directly underneath */
+.hero-portrait-card {
+    position: relative;
+    z-index: 5;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    justify-self: center;
+    animation: heroFocusReveal 1.25s var(--ease-calm) 0.18s 1 both;
+}
+
+.hero-portrait-wrap {
+    width: clamp(210px, 22vw, 275px);
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 24px 52px rgba(4, 10, 7, 0.58);
+    background-color: var(--jungle-950);
+}
+
+.hero-portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
+    /* Original unaltered portrait colors & face proportions */
+    transition: transform 0.75s var(--ease-calm);
+}
+
+.hero-portrait-card:hover .hero-portrait-img {
+    transform: scale(1.035);
+}
+
+.hero-portrait-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.portrait-name-main {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff5de;
+    text-shadow: 0 4px 16px rgba(4, 10, 7, 0.75);
+}
+
+.portrait-name-role {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sun-gold);
+}
+
+@keyframes heroFocusReveal {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: scale(0.975);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
 }
 
 .greeting {
@@ -343,7 +489,6 @@ header.scrolled .navbar {
     padding: 0.48rem 1.05rem;
     border-radius: 999px;
     margin-bottom: 1.5rem;
-    animation: heroFadeUp 0.9s var(--ease-smooth) both;
 }
 
 .hero h1 {
@@ -365,7 +510,6 @@ header.scrolled .navbar {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 10px 26px rgba(6, 14, 10, 0.62));
-    animation: heroFadeUp 1s var(--ease-smooth) 0.12s both;
 }
 
 .hero h1 span {
@@ -391,7 +535,6 @@ header.scrolled .navbar {
     color: #f6f0e3;
     text-shadow: 0 2px 14px rgba(4, 10, 7, 0.72);
     margin-bottom: 2.25rem;
-    animation: heroFadeUp 1s var(--ease-smooth) 0.24s both;
 }
 
 .description strong {
@@ -416,7 +559,6 @@ header.scrolled .navbar {
         transform 0.35s var(--ease-smooth),
         box-shadow 0.35s var(--ease-smooth),
         filter 0.35s var(--ease-smooth);
-    animation: heroFadeUp 1s var(--ease-smooth) 0.36s both;
 }
 
 .hero-btn:hover {
@@ -517,176 +659,6 @@ section h2::after {
     overflow: hidden;
 }
 
-/* Hidden SVG defs container for the water reflection ripple */
-.water-svg-defs {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-/* Frameless Top Portrait with Calm Water Reflection */
-.about-portrait-top {
-    max-width: var(--max-width);
-    margin: 0 auto clamp(2.5rem, 4.5vw, 3.75rem);
-    display: flex;
-    justify-content: center;
-}
-
-.water-portrait {
-    position: relative;
-    width: clamp(185px, 21vw, 230px);
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.water-portrait-main {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 4.35;
-    overflow: hidden;
-    /* Soft feather along bottom & subtle edges so portrait floats frameless in the forest */
-    -webkit-mask-image:
-        linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%),
-        linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%),
-        linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
-    mask-composite: intersect;
-}
-
-.profile-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 14%;
-    display: block;
-    /* Zero face alteration — original colors and proportions preserved */
-    transition: transform 0.8s var(--ease-calm);
-}
-
-.water-portrait:hover .profile-photo {
-    transform: scale(1.025);
-}
-
-/* Delicate golden-hour waterline separating real portrait and reflection */
-.waterline-seam {
-    position: relative;
-    width: 128%;
-    height: 2px;
-    margin-top: -1px;
-    z-index: 2;
-    border-radius: 999px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(230, 184, 99, 0.22) 22%,
-        rgba(255, 242, 206, 0.62) 50%,
-        rgba(230, 184, 99, 0.22) 78%,
-        transparent 100%
-    );
-    box-shadow: 0 0 14px rgba(230, 184, 99, 0.28);
-    animation: waterlineBreath 6s ease-in-out infinite;
-}
-
-/* Calm rippled water reflection below (full upper body + face reflected gently) */
-.water-portrait-reflection {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3.65;
-    overflow: hidden;
-    margin-top: 2px;
-    opacity: 0.58;
-    -webkit-mask-image:
-        linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0.85) 0%,
-            rgba(0, 0, 0, 0.62) 42%,
-            rgba(0, 0, 0, 0.28) 74%,
-            transparent 100%
-        ),
-        linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0.85) 0%,
-            rgba(0, 0, 0, 0.62) 42%,
-            rgba(0, 0, 0, 0.28) 74%,
-            transparent 100%
-        ),
-        linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%);
-    mask-composite: intersect;
-}
-
-.profile-photo-reflection {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 119.2%;
-    object-fit: cover;
-    object-position: center 14%;
-    display: block;
-    transform: scaleY(-1);
-    transform-origin: center center;
-    filter: url(#water-ripple-filter) brightness(0.78) saturate(0.84) contrast(0.96) blur(0.55px);
-    animation: reflectionSway 8s ease-in-out infinite;
-    will-change: transform;
-}
-
-/* Gentle sunlit ripple bands gliding across the water reflection */
-.water-shimmer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-        to bottom,
-        rgba(230, 184, 99, 0.11) 0px,
-        rgba(230, 184, 99, 0.02) 3px,
-        transparent 6px,
-        rgba(14, 34, 24, 0.16) 11px,
-        transparent 16px
-    );
-    background-size: 100% 48px;
-    animation: waterShimmer 6.5s linear infinite;
-}
-
-@keyframes waterlineBreath {
-    0%,
-    100% {
-        opacity: 0.65;
-        transform: scaleX(0.92);
-    }
-    50% {
-        opacity: 1;
-        transform: scaleX(1.06);
-    }
-}
-
-@keyframes reflectionSway {
-    0%,
-    100% {
-        transform: scaleY(-1) translateX(-1.5px);
-    }
-    50% {
-        transform: scaleY(-1) translateX(1.5px);
-    }
-}
-
-@keyframes waterShimmer {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 0 48px;
-    }
-}
-
 .about-container {
     max-width: var(--max-width);
     margin: 0 auto;
@@ -701,7 +673,7 @@ section h2::after {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding-top: 2.8rem;
+    padding-top: 2.2rem;
 }
 
 /* Education Info Card */
@@ -1074,6 +1046,31 @@ section h2::after {
     font-weight: 700;
     color: #fff6df;
     line-height: 1.35;
+}
+
+.achievement-link {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.achievement-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+    width: fit-content;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sun-gold);
+    transition: color 0.3s var(--ease-calm), transform 0.3s var(--ease-calm);
+}
+
+.achievement-link:hover .achievement-cta {
+    color: #fff5de;
+    transform: translateX(3px);
 }
 
 .achievement-desc {
@@ -2378,6 +2375,31 @@ section h2::after {
    Responsive Design (Tablet & Mobile)
    ========================================================= */
 @media (max-width: 900px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.25rem;
+        padding: 1.5rem 0;
+    }
+
+    .hero-portrait-card {
+        order: -1;
+    }
+
+    .hero-portrait-wrap {
+        width: clamp(165px, 42vw, 220px);
+    }
+
+    .greeting {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .about-container {
         grid-template-columns: 1fr;
         gap: 3rem;

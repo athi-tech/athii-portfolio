@@ -14,6 +14,7 @@
     <div class="site-bg" aria-hidden="true">
         <div class="site-bg-image"></div>
         <div class="site-bg-scrim"></div>
+        <div class="touch-light-layer"></div>
     </div>
 
     <!-- Navigation -->
@@ -33,21 +34,35 @@
     <!-- Homepage Hero Section -->
     <section class="hero" id="home">
         <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-sunbeam-sweep" aria-hidden="true"></div>
 
         <div class="hero-content">
-            <p class="greeting">WELCOME TO THE WORLD OF TURNING IDEAS INTO CREATIVITY</p>
+            <div class="hero-text-col">
+                <p class="greeting">WELCOME TO THE WORLD OF TURNING IDEAS INTO CREATIVITY</p>
 
-            <h1>
-                Curious Mind.<br>
-                Creative Ideas.<br>
-                Continuous <span>Growth.</span>
-            </h1>
+                <h1>
+                    Curious Mind.<br>
+                    Creative Ideas.<br>
+                    Continuous <span>Growth.</span>
+                </h1>
 
-            <p class="description">
-                Hi, I'm <strong>Athipathi Murugesan</strong>, an aspiring software developer and AI &amp; Data Science student. I'm passionate about exploring technology, solving problems, and transforming creative ideas into meaningful digital experiences. Currently, I'm building my skills in programming and web development, one project at a time.
-            </p>
+                <p class="description">
+                    Hi, I'm <strong>Athipathi Murugesan</strong>, an aspiring software developer and AI &amp; Data Science student. I'm passionate about exploring technology, solving problems, and transforming creative ideas into meaningful digital experiences. Currently, I'm building my skills in programming and web development, one project at a time.
+                </p>
 
-            <a href="#about" class="hero-btn">Explore My World ↗</a>
+                <a href="#about" class="hero-btn">Explore My World ↗</a>
+            </div>
+
+            <!-- Top-Layer Portrait with Name (no reflection, unaltered face) -->
+            <figure class="hero-portrait-card">
+                <div class="hero-portrait-wrap">
+                    <img src="assets/images/profile.jpg" alt="Athipathi Murugesan" class="hero-portrait-img">
+                </div>
+                <figcaption class="hero-portrait-name">
+                    <span class="portrait-name-main">Athipathi Murugesan</span>
+                    <span class="portrait-name-role">AI &amp; Data Science Student</span>
+                </figcaption>
+            </figure>
         </div>
 
         <div class="hero-footer">
@@ -58,49 +73,6 @@
 
     <!-- About Section -->
     <section id="about" class="about-section">
-        <!-- SVG filter applied strictly to the water reflection (never the real portrait) -->
-        <svg class="water-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-            <defs>
-                <filter id="water-ripple-filter" x="-8%" y="-8%" width="116%" height="116%">
-                    <feTurbulence
-                        type="fractalNoise"
-                        baseFrequency="0.014 0.09"
-                        numOctaves="2"
-                        seed="3"
-                        result="turbulence"
-                    >
-                        <animate
-                            attributeName="baseFrequency"
-                            dur="9s"
-                            values="0.012 0.085;0.018 0.11;0.012 0.085"
-                            repeatCount="indefinite"
-                        />
-                    </feTurbulence>
-                    <feDisplacementMap
-                        in="SourceGraphic"
-                        in2="turbulence"
-                        scale="7"
-                        xChannelSelector="R"
-                        yChannelSelector="G"
-                    />
-                </filter>
-            </defs>
-        </svg>
-
-        <!-- Frameless Portrait at the Top with Calm Water Reflection -->
-        <div class="about-portrait-top reveal">
-            <figure class="water-portrait">
-                <div class="water-portrait-main">
-                    <img src="assets/images/profile.jpg" alt="Athipathi Murugesan" class="profile-photo" loading="lazy">
-                </div>
-                <span class="waterline-seam" aria-hidden="true"></span>
-                <div class="water-portrait-reflection" aria-hidden="true">
-                    <img src="assets/images/profile.jpg" alt="" class="profile-photo-reflection" loading="lazy">
-                    <span class="water-shimmer"></span>
-                </div>
-            </figure>
-        </div>
-
         <div class="about-container">
 
             <!-- Left Column: Education Card & LinkedIn -->
@@ -192,7 +164,13 @@
 
                 <div class="about-achievements reveal reveal-delay-3">
                     <h3 class="skills-heading">Achievements</h3>
-                    <div class="achievement-card">
+                    <a
+                        href="https://www.codegalatta.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="achievement-card achievement-link"
+                        aria-label="2nd Place – Overall Code Galatta — Visit Code Galatta website"
+                    >
                         <span class="achievement-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
@@ -206,8 +184,9 @@
                         <div class="achievement-info">
                             <h4 class="achievement-title">2nd Place – Overall Code Galatta</h4>
                             <p class="achievement-desc">Secured 2nd place in the overall Code Galatta rankings by leveraging AI-powered automation and problem-solving techniques.</p>
+                            <span class="achievement-cta">Visit Code Galatta <span aria-hidden="true">↗</span></span>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
 
@@ -340,6 +319,7 @@
     </footer>
 
     <!-- Forest Ambience Sound Control -->
+    <audio id="forest-ambience-audio" src="assets/audio/forest-ambience.mp3" loop preload="none"></audio>
     <button
         type="button"
         id="ambience-toggle"
